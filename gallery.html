@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAX DEE | Premium Gallery</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;900&display=swap" rel="stylesheet">
+</head>
+<body class="gallery-body">
+
+    <div class="side-overlay left-glow"></div>
+    <div class="side-overlay right-glow"></div>
+
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <nav>
+        <div class="logo">DAX DEE ART</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="gallery.html" class="active">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="portfolio-container">
+        <h1 class="portfolio-title">MY MASTERPIECES</h1>
+
+        <div class="filter-wrapper">
+            <button class="filter-btn active" onclick="filterSelection('all', this)">All Works</button>
+            <button class="filter-btn" onclick="filterSelection('logo', this)">Logos</button>
+            <button class="filter-btn" onclick="filterSelection('banner', this)">Banners</button>
+            <button class="filter-btn" onclick="filterSelection('vtuber', this)">VTubers</button>
+            <button class="filter-btn" onclick="filterSelection('oc', this)">OC Art</button>
+            <button class="filter-btn" onclick="filterSelection('animation', this)">Animation</button>
+            <button class="filter-btn" onclick="filterSelection('intro', this)">Intro/Outro</button>
+            <button class="filter-btn" onclick="filterSelection('model', this)">3D Models</button>
+        </div>
+
+        <div class="art-grid" id="artGrid">
+            <div class="art-item logo show" onclick="openModal(this)">
+                <div class="card-inner">
+                    <img src="image.png" alt="Logo">
+                    <div class="art-label">NEON LOGO DESIGN</div>
+                </div>
+            </div>
+
+            <div class="art-item banner show" onclick="openModal(this)">
+                <div class="card-inner">
+                    <img src="baner.jpg" alt="Banner">
+                    <div class="art-label">YOUTUBE BANNER</div>
+                </div>
+            </div>
+
+            <div class="art-item vtuber show" onclick="openModal(this)">
+                <div class="card-inner">
+                    <img src="v1.jpg" alt="VTuber">
+                    <div class="art-label">VTUBER MODEL</div>
+                </div>
+            </div>
+
+            <div class="art-item animation show" onclick="openModal(this)">
+                <div class="card-inner">
+                    <video autoplay muted loop playsinline>
+                        <source src="v1.mp4" type="video/mp4">
+                    </video>
+                    <div class="art-label">MOTION GRAPHICS</div>
+                </div>
+            </div>
+
+            <div class="art-item intro show" onclick="openModal(this)">
+                <div class="card-inner">
+                    <video autoplay muted loop playsinline>
+                        <source src="intro.mp4" type="video/mp4">
+                    </video>
+                    <div class="art-label">PREMIUM INTRO</div>
+                </div>
+            </div>
+
+            <div class="art-item oc show" onclick="openModal(this)">
+                <div class="card-inner">
+                    <img src="oc1.jpg" alt="OC Art">
+                    <div class="art-label">ORIGINAL CHARACTER</div>
+                </div>
+            </div>
+
+            <div class="art-item model show" onclick="openModal(this)">
+                <div class="card-inner">
+                    <img src="model1.jpg" alt="3D Model">
+                    <div class="art-label">3D CHARACTER MODEL</div>
+                </div>
+            </div>
+
+            <div class="art-item vtuber show" onclick="openModal(this)">
+                <div class="card-inner">
+                    <video autoplay muted loop playsinline>
+                        <source src="vtube.mp4" type="video/mp4">
+                    </video>
+                    <div class="art-label">VTUBER ANIMATION</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="myModal" class="modal" onclick="closeModal()">
+        <span class="close">&times;</span>
+        <div class="modal-content" id="modalContent" onclick="event.stopPropagation()"></div>
+    </div>
+
+    <script>
+        // FILTERING LOGIC
+        function filterSelection(c, btn) {
+            var x = document.getElementsByClassName("art-item");
+            var btns = document.getElementsByClassName("filter-btn");
+            for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+            btn.classList.add("active");
+
+            for (var i = 0; i < x.length; i++) {
+                x[i].classList.remove("show");
+                if (c == 'all' || x[i].classList.contains(c)) {
+                    x[i].classList.add("show");
+                }
+            }
+        }
+
+        // MODAL OPEN + SIDE BLINK
+        function openModal(element) {
+            var modal = document.getElementById("myModal");
+            var content = document.getElementById("modalContent");
+            content.innerHTML = "";
+
+            var media = element.querySelector('img, video').cloneNode(true);
+            
+            if(media.tagName === "VIDEO") {
+                media.setAttribute("controls", "true");
+                media.muted = false; // Zoom hone par sound on ho jaye
+                media.play();
+            }
+
+            content.appendChild(media);
+            modal.style.display = "flex";
+
+            // Lights Jal-Bujh (Blink) Start
+            document.querySelectorAll('.side-overlay').forEach(el => {
+                el.classList.add('blink');
+            });
+        }
+
+        // CLOSE MODAL
+        function closeModal() {
+            var modal = document.getElementById("myModal");
+            modal.style.display = "none";
+            
+            // Lights Jal-Bujh Stop
+            document.querySelectorAll('.side-overlay').forEach(el => {
+                el.classList.remove('blink');
+            });
+        }
+
+        // CURSOR SCRIPT
+        const cursor = document.querySelector('.cursor');
+        const follower = document.querySelector('.cursor-follower');
+        document.addEventListener('mousemove', e => {
+            cursor.style.top = e.clientY + 'px';
+            cursor.style.left = e.clientX + 'px';
+            follower.style.top = e.clientY + 'px';
+            follower.style.left = e.clientX + 'px';
+        });
+    </script>
+</body>
+</html>
